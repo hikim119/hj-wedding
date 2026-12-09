@@ -19,7 +19,7 @@ const CONFIG = {
   // ── 배경음악 ──
   music: {
     enabled: true,           // 배경음악 사용 여부
-    src: "images/bgm.mp3",   // 음악 파일 경로
+    src: "images/bgm.mp3?v=2",   // 음악 파일 경로 (곡을 바꾸면 v 숫자를 올린다: 폰 캐시)
     autoplay: true           // 첫 화면 터치 시 자동 재생 (브라우저 정책상 터치 전엔 재생 불가)
   },
 
