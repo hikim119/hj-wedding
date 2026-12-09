@@ -24,32 +24,31 @@ const CONFIG = {
   },
 
   // ── 메인 (히어로) ──
-  // TODO: 신랑 이름, 양가 부모님 성함은 예시. 받으면 교체
   groom: {
-    name: "김신랑",
-    nameEn: "Kim Sin Rang",
-    father: "김철수",
-    mother: "이영희",
+    name: "엄용준",
+    nameEn: "Eom Yongjun",
+    father: "엄덕진",
+    mother: "최영순",
     fatherDeceased: false,
     motherDeceased: false
   },
 
   bride: {
     name: "박희정",
-    nameEn: "Park Hee Jung",
-    father: "박민수",
-    mother: "최미숙",
+    nameEn: "Park Heejeong",
+    father: "박상용",
+    mother: "한혜수",
     fatherDeceased: false,
     motherDeceased: false
   },
 
   wedding: {
     date: "2027-03-28",
-    time: "11:00",
-    venue: "더 아리엘 웨딩 & 파티",
-    hall: "",
-    address: "경기 수원시 팔달구 우만동 147-7",
-    tel: ""
+    time: "10:50",
+    venue: "더 아리엘 웨딩홀",
+    hall: "6층 스카이가든홀",
+    address: "경기 수원시 팔달구 중부대로 181",
+    tel: "031-214-9300"
   },
 
   // ── 인사말 ──
@@ -65,31 +64,30 @@ const CONFIG = {
   },
 
   // ── 오시는 길 ──
-  // TODO: 지금은 지도 검색 링크. 받으면 공유 링크로 교체
   mapLinks: {
-    kakao: "https://map.kakao.com/?q=%EC%88%98%EC%9B%90%20%EB%8D%94%EC%95%84%EB%A6%AC%EC%97%98%EC%9B%A8%EB%94%A9",
-    naver: "https://map.naver.com/p/search/%EC%88%98%EC%9B%90%20%EB%8D%94%EC%95%84%EB%A6%AC%EC%97%98%EC%9B%A8%EB%94%A9"
+    kakao: "https://kko.to/1Lgrvjv8Dr",
+    naver: "https://naver.me/FqIYT22z"
   },
 
   // ── 마음 전하실 곳 ──
-  // TODO: 계좌는 전부 예시. 받으면 교체
+  // 번호는 받은 그대로 (복사 버튼은 숫자만 복사)
   accounts: {
     groom: [
-      { role: "신랑", name: "김신랑", bank: "국민은행", number: "000-000-000000" },
-      { role: "아버지", name: "김철수", bank: "신한은행", number: "000-000-000000" },
-      { role: "어머니", name: "이영희", bank: "우리은행", number: "000-000-000000" }
+      { role: "신랑", name: "엄용준", bank: "우리은행", number: "1002-058-383642" },
+      { role: "아버지", name: "엄덕진", bank: "국민은행", number: "292-21-0246976" },
+      { role: "어머니", name: "최영순", bank: "농협", number: "21101456090110" }
     ],
     bride: [
-      { role: "신부", name: "박희정", bank: "카카오뱅크", number: "0000-00-0000000" },
-      { role: "아버지", name: "박민수", bank: "농협은행", number: "000-0000-0000-00" },
-      { role: "어머니", name: "최미숙", bank: "하나은행", number: "000-000000-00000" }
+      { role: "신부", name: "박희정", bank: "우리은행", number: "1002-450-324317" },
+      { role: "아버지", name: "박상용", bank: "국민은행", number: "246-21-0474-831" },
+      { role: "어머니", name: "한혜수", bank: "농협", number: "3021495111781" }
     ]
   },
 
   // ── 링크 공유 시 나타나는 문구 ──
   // 바꾸면 index.html 위쪽 og:title / og:description / <title> 도 같이 바꿀 것 (카톡 미리보기용)
   meta: {
-    title: "김신랑 ♥ 박희정 결혼합니다",
+    title: "엄용준 ♥ 박희정 결혼합니다",
     description: "2027년 3월 28일, 소중한 분들을 초대합니다."
   }
 };
