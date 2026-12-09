@@ -1,0 +1,246 @@
+/* ═══════════════════════════════════════════
+   반짝반짝 (theme-sky.css 다음에 불러온다)
+   빼면 그냥 밝은 하늘 테마로 돌아간다.
+   ═══════════════════════════════════════════ */
+
+/* ─── 반짝이: 빛나는 점 + 큰 것은 십자 빛살 ─── */
+.star {
+  width: 3px;
+  height: 3px;
+  background: #ffffff;
+  box-shadow:
+    0 0 4px 1px rgba(255, 255, 255, 1),
+    0 0 10px 3px rgba(140, 190, 235, 0.55);
+  animation-name: sparkle;
+}
+
+.star--large,
+.star--gold {
+  width: 4px;
+  height: 4px;
+}
+
+.star--large::before,
+.star--large::after,
+.star--gold::before,
+.star--gold::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, #ffffff 50%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.star--large::after,
+.star--gold::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.star--gold {
+  background: #fff6d8;
+  box-shadow:
+    0 0 4px 1px rgba(255, 246, 216, 1),
+    0 0 12px 4px rgba(255, 220, 150, 0.5);
+}
+
+.star--gold::before,
+.star--gold::after {
+  background: linear-gradient(90deg, transparent, #fff1c4 50%, transparent);
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50%      { opacity: 1; transform: scale(1.15) rotate(45deg); }
+}
+
+/* ─── 초대장 열기 화면: 반짝이를 그림 위로, 빛망울 ─── */
+.curtain__stars {
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+  /* 빛망울: 화면 전체 한 겹이라 가운데 이음새가 없다 */
+  background:
+    radial-gradient(circle at 22% 16%, rgba(255, 255, 255, 0.5) 0, transparent 30%),
+    radial-gradient(circle at 80% 58%, rgba(255, 255, 255, 0.32) 0, transparent 26%),
+    radial-gradient(circle at 30% 86%, rgba(255, 255, 255, 0.35) 0, transparent 28%);
+}
+
+.curtain__content {
+  z-index: 3;
+}
+
+.curtain.is-open .curtain__stars {
+  opacity: 0;
+}
+
+/* 이름에 빛이 스치고 지나감 */
+.curtain__names,
+.hero__names {
+  background: linear-gradient(110deg, #2a4466 38%, #9ccbf0 48%, #ffffff 50%, #9ccbf0 52%, #2a4466 62%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4.5s ease-in-out infinite;
+}
+
+.hero__names {
+  text-shadow: none;
+  filter: drop-shadow(0 0 8px rgba(244, 249, 253, 0.95));
+}
+
+@keyframes shimmer {
+  0%   { background-position: 100% 0; }
+  60%, 100% { background-position: 0% 0; }
+}
+
+/* 「초대장 열기」 버튼에 빛줄기 */
+.curtain__btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.curtain__btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: skewX(-20deg);
+  animation: btn-glint 3.2s ease-in-out infinite;
+}
+
+@keyframes btn-glint {
+  0%, 55% { left: -60%; }
+  100%    { left: 130%; }
+}
+
+/* ─── 메인 사진: 반짝이를 밝은 덧칠 위로 ─── */
+.hero__stars {
+  z-index: 3;
+}
+
+.hero__content,
+.countdown {
+  z-index: 4;
+}
+
+/* ─── 작은 별 장식(✦)과 구분선이 반짝임 ─── */
+.star-icon {
+  display: inline-block;
+  animation: icon-twinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes icon-twinkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.85) rotate(0deg); text-shadow: none; }
+  50%      { opacity: 1;    transform: scale(1.2) rotate(20deg);  text-shadow: 0 0 8px rgba(120, 175, 230, 0.9); }
+}
+
+.constellation-divider::after {
+  animation: divider-glow 3s ease-in-out infinite;
+}
+
+@keyframes divider-glow {
+  0%, 100% { filter: none; }
+  50%      { filter: drop-shadow(0 0 4px rgba(120, 175, 230, 0.95)); }
+}
+
+/* ─── 달력 28일: 은은하게 빛나는 동그라미 ─── */
+.calendar__day.is-today {
+  animation: today-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes today-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(90, 143, 196, 0.45); }
+  50%      { box-shadow: 0 0 0 7px rgba(90, 143, 196, 0), 0 0 14px 2px rgba(140, 190, 235, 0.7); }
+}
+
+/* ─── 섹션 바탕: 번갈아 깜빡이는 반짝이 두 겹 ─── */
+.greeting,
+.calendar-section,
+.story,
+.gallery,
+.location,
+.account {
+  position: relative;
+}
+
+.greeting::before, .greeting::after,
+.calendar-section::before, .calendar-section::after,
+.story::before, .story::after,
+.gallery::before, .gallery::after,
+.location::before, .location::after,
+.account::before, .account::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  animation: dust-twinkle 3.6s ease-in-out infinite;
+}
+
+.greeting::before,
+.calendar-section::before,
+.story::before,
+.gallery::before,
+.location::before,
+.account::before {
+  background-image:
+    radial-gradient(circle at 12% 9%,  #fff 0 1.2px, rgba(140, 190, 235, 0.55) 2px, transparent 4.5px),
+    radial-gradient(circle at 88% 22%, #fff 0 1px,   rgba(140, 190, 235, 0.5) 1.8px, transparent 4px),
+    radial-gradient(circle at 64% 47%, #fff 0 1px,   rgba(140, 190, 235, 0.45) 1.8px, transparent 4px),
+    radial-gradient(circle at 6% 71%,  #fff 0 1.2px, rgba(140, 190, 235, 0.55) 2px, transparent 4.5px),
+    radial-gradient(circle at 92% 88%, #fff 0 1.2px, rgba(140, 190, 235, 0.55) 2px, transparent 4.5px);
+}
+
+.greeting::after,
+.calendar-section::after,
+.story::after,
+.gallery::after,
+.location::after,
+.account::after {
+  background-image:
+    radial-gradient(circle at 78% 6%,  #fff 0 1.2px, rgba(140, 190, 235, 0.55) 2px, transparent 4.5px),
+    radial-gradient(circle at 28% 30%, #fff 0 1px,   rgba(140, 190, 235, 0.45) 1.8px, transparent 4px),
+    radial-gradient(circle at 95% 55%, #fff 0 1px,   rgba(140, 190, 235, 0.5) 1.8px, transparent 4px),
+    radial-gradient(circle at 40% 80%, #fff 0 1.2px, rgba(140, 190, 235, 0.55) 2px, transparent 4.5px),
+    radial-gradient(circle at 15% 95%, #fff 0 1px,   rgba(140, 190, 235, 0.5) 1.8px, transparent 4px);
+  animation-delay: 1.8s;
+}
+
+.section__inner {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes dust-twinkle {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: 1; }
+}
+
+/* ─── 움직임 줄이기 설정한 폰에서는 반짝임 멈춤 ─── */
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .curtain__names,
+  .hero__names,
+  .curtain__btn::after,
+  .star-icon,
+  .constellation-divider::after,
+  .calendar__day.is-today,
+  .greeting::before, .greeting::after,
+  .calendar-section::before, .calendar-section::after,
+  .story::before, .story::after,
+  .gallery::before, .gallery::after,
+  .location::before, .location::after,
+  .account::before, .account::after {
+    animation: none;
+  }
+  .star { opacity: 0.8; }
+}
